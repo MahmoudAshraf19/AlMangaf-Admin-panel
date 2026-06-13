@@ -1,0 +1,165 @@
+{
+  "app": {
+    "name": "المنجف",
+    "tagline": "إدارة المطعم"
+  },
+  "nav": {
+    "dashboard": "الرئيسية",
+    "orders": "الطلبات",
+    "newOrder": "طلب جديد",
+    "kitchen": "المطبخ",
+    "preparation": "التجهيز",
+    "archive": "الأرشيف",
+    "customers": "العملاء",
+    "products": "المنتجات",
+    "categories": "الأقسام",
+    "departments": "الإدارات",
+    "staff": "الموظفون",
+    "reports": "التقارير",
+    "settings": "الإعدادات",
+    "auditLogs": "سجل النشاط",
+    "signOut": "تسجيل الخروج"
+  },
+  "auth": {
+    "signIn": "تسجيل الدخول",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "signingIn": "جارٍ تسجيل الدخول…",
+    "welcome": "مرحبًا بعودتك",
+    "subtitle": "سجّل الدخول لإدارة مطعمك",
+    "invalid": "بيانات الدخول غير صحيحة",
+    "noProfile": "لم يتم تفعيل حسابك. يرجى التواصل مع المسؤول."
+  },
+  "common": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "create": "إنشاء",
+    "search": "بحث",
+    "loading": "جارٍ التحميل…",
+    "empty": "لا توجد بيانات",
+    "actions": "إجراءات",
+    "yes": "نعم",
+    "no": "لا",
+    "back": "رجوع",
+    "print": "طباعة",
+    "share": "مشاركة",
+    "download": "تنزيل",
+    "language": "English",
+    "name": "الاسم",
+    "phone": "الهاتف",
+    "notes": "ملاحظات",
+    "total": "الإجمالي",
+    "paid": "المدفوع",
+    "remaining": "المتبقي",
+    "status": "الحالة",
+    "department": "القسم",
+    "createdAt": "تاريخ الإنشاء",
+    "updatedAt": "آخر تحديث",
+    "active": "مفعّل",
+    "inactive": "موقوف",
+    "all": "الكل",
+    "today": "اليوم",
+    "yesterday": "أمس",
+    "thisWeek": "هذا الأسبوع",
+    "confirm": "تأكيد",
+    "saving": "جارٍ الحفظ…",
+    "saved": "تم الحفظ",
+    "error": "حدث خطأ"
+  },
+  "orders": {
+    "title": "الطلبات",
+    "create": "إنشاء طلب",
+    "orderTime": "وقت الطلب",
+    "deliveryTime": "وقت التسليم",
+    "customer": "العميل",
+    "customerName": "اسم العميل",
+    "customerPhone": "هاتف العميل",
+    "items": "الأصناف",
+    "addItem": "إضافة صنف",
+    "subtotal": "المجموع الفرعي",
+    "discount": "الخصم",
+    "tax": "الضريبة",
+    "totalAmount": "الإجمالي",
+    "paidAmount": "المدفوع",
+    "remainingAmount": "المتبقي",
+    "paymentMethod": "طريقة الدفع",
+    "paymentStatus": "حالة الدفع",
+    "noItems": "أضف صنفًا واحدًا على الأقل",
+    "filters": "الفلاتر",
+    "status": {
+      "pending": "قيد الانتظار",
+      "in_kitchen": "في المطبخ",
+      "sent_to_preparation": "تم التحويل للتجهيز",
+      "in_preparation": "تحت التجهيز",
+      "ready": "جاهز",
+      "delivered": "تم التسليم",
+      "cancelled": "ملغي"
+    },
+    "payment": {
+      "paid": "مدفوع",
+      "partial": "مدفوع جزئيًا",
+      "unpaid": "غير مدفوع"
+    },
+    "method": {
+      "cash": "نقدًا",
+      "card": "بطاقة",
+      "transfer": "تحويل بنكي"
+    },
+    "actions": {
+      "moveToPreparation": "تحويل إلى التجهيز",
+      "markReady": "تحديد كجاهز",
+      "markDelivered": "تم التسليم",
+      "archive": "أرشفة",
+      "generateInvoice": "إنشاء فاتورة",
+      "shareWhatsApp": "مشاركة عبر واتساب"
+    }
+  },
+  "kitchen": {
+    "title": "المطبخ",
+    "empty": "لا توجد طلبات في المطبخ حاليًا"
+  },
+  "preparation": {
+    "title": "التجهيز",
+    "empty": "لا توجد طلبات قيد الانتظار"
+  },
+  "dashboard": {
+    "title": "الرئيسية",
+    "revenueToday": "إيرادات اليوم",
+    "ordersToday": "طلبات اليوم",
+    "pendingPayments": "مدفوعات معلّقة",
+    "avgTicket": "متوسط الطلب",
+    "recentOrders": "أحدث الطلبات",
+    "byStatus": "حسب الحالة",
+    "byDepartment": "حسب القسم"
+  },
+  "products": {
+    "title": "المنتجات",
+    "name": "الاسم",
+    "nameAr": "الاسم بالعربية",
+    "category": "القسم",
+    "price": "السعر",
+    "salePrice": "سعر البيع",
+    "costPrice": "التكلفة",
+    "available": "متاح",
+    "image": "الصورة",
+    "prepTime": "وقت التحضير (دقيقة)"
+  },
+  "categories": {
+    "title": "الأقسام"
+  },
+  "customers": {
+    "title": "العملاء",
+    "subtitle": "إدارة بيانات العملاء وجهات الاتصال والسجل",
+    "add": "إضافة عميل",
+    "edit": "تعديل العميل",
+    "email": "البريد الإلكتروني",
+    "address": "العنوان",
+    "orders": "الطلبات",
+    "spent": "الإنفاق",
+    "required": "الاسم ورقم الهاتف مطلوبان",
+    "deleteTitle": "حذف العميل؟",
+    "deleteDesc": "لا يمكن التراجع عن هذا الإجراء."
+  }
+}

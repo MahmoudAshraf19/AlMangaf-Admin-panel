@@ -1,0 +1,165 @@
+{
+  "app": {
+    "name": "Al Munjaf",
+    "tagline": "Restaurant Operations"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "orders": "Orders",
+    "newOrder": "New Order",
+    "kitchen": "Kitchen",
+    "preparation": "Preparation",
+    "archive": "Archive",
+    "customers": "Customers",
+    "products": "Products",
+    "categories": "Categories",
+    "departments": "Departments",
+    "staff": "Staff",
+    "reports": "Reports",
+    "settings": "Settings",
+    "auditLogs": "Audit Logs",
+    "signOut": "Sign out"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "signingIn": "Signing in…",
+    "welcome": "Welcome back",
+    "subtitle": "Sign in to manage your restaurant",
+    "invalid": "Invalid email or password",
+    "noProfile": "Your account is not provisioned. Please contact an administrator."
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "loading": "Loading…",
+    "empty": "Nothing here yet",
+    "actions": "Actions",
+    "yes": "Yes",
+    "no": "No",
+    "back": "Back",
+    "print": "Print",
+    "share": "Share",
+    "download": "Download",
+    "language": "العربية",
+    "name": "Name",
+    "phone": "Phone",
+    "notes": "Notes",
+    "total": "Total",
+    "paid": "Paid",
+    "remaining": "Remaining",
+    "status": "Status",
+    "department": "Department",
+    "createdAt": "Created",
+    "updatedAt": "Updated",
+    "active": "Active",
+    "inactive": "Inactive",
+    "all": "All",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "thisWeek": "This week",
+    "confirm": "Confirm",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "error": "Something went wrong"
+  },
+  "orders": {
+    "title": "Orders",
+    "create": "Create order",
+    "orderTime": "Order time",
+    "deliveryTime": "Delivery time",
+    "customer": "Customer",
+    "customerName": "Customer name",
+    "customerPhone": "Customer phone",
+    "items": "Items",
+    "addItem": "Add item",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "tax": "Tax",
+    "totalAmount": "Total amount",
+    "paidAmount": "Paid amount",
+    "remainingAmount": "Remaining",
+    "paymentMethod": "Payment method",
+    "paymentStatus": "Payment status",
+    "noItems": "Add at least one item",
+    "filters": "Filters",
+    "status": {
+      "pending": "Pending",
+      "in_kitchen": "In kitchen",
+      "sent_to_preparation": "Sent to preparation",
+      "in_preparation": "In preparation",
+      "ready": "Ready",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "payment": {
+      "paid": "Paid",
+      "partial": "Partial",
+      "unpaid": "Unpaid"
+    },
+    "method": {
+      "cash": "Cash",
+      "card": "Card",
+      "transfer": "Bank transfer"
+    },
+    "actions": {
+      "moveToPreparation": "Move to preparation",
+      "markReady": "Mark ready",
+      "markDelivered": "Mark delivered",
+      "archive": "Archive",
+      "generateInvoice": "Generate invoice",
+      "shareWhatsApp": "Share via WhatsApp"
+    }
+  },
+  "kitchen": {
+    "title": "Kitchen",
+    "empty": "No orders in the kitchen right now"
+  },
+  "preparation": {
+    "title": "Preparation",
+    "empty": "No orders waiting"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "revenueToday": "Revenue today",
+    "ordersToday": "Orders today",
+    "pendingPayments": "Pending payments",
+    "avgTicket": "Average ticket",
+    "recentOrders": "Recent orders",
+    "byStatus": "By status",
+    "byDepartment": "By department"
+  },
+  "products": {
+    "title": "Products",
+    "name": "Name",
+    "nameAr": "Arabic name",
+    "category": "Category",
+    "price": "Price",
+    "salePrice": "Sale price",
+    "costPrice": "Cost",
+    "available": "Available",
+    "image": "Image",
+    "prepTime": "Prep time (min)"
+  },
+  "categories": {
+    "title": "Categories"
+  },
+  "customers": {
+    "title": "Customers",
+    "subtitle": "Manage customer profiles, contacts and history",
+    "add": "Add customer",
+    "edit": "Edit customer",
+    "email": "Email",
+    "address": "Address",
+    "orders": "Orders",
+    "spent": "Spent",
+    "required": "Name and phone are required",
+    "deleteTitle": "Delete customer?",
+    "deleteDesc": "This action cannot be undone."
+  }
+}
