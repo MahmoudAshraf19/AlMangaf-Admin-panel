@@ -152,7 +152,7 @@ export async function fetchOrders(filters: OrderFilters = {}): Promise<OrderDoc[
   cs.push(orderBy("timing.createdAt", "desc"));
   cs.push(limit(filters.pageSize ?? 50));
   const snap = await getDocs(query(cols.orders(), ...cs));
-  return snap.docs.map((d) => ({ orderId: d.id, ...(d.data() as Omit<OrderDoc, "orderId">) }));
+  return snap.docs.map((d) => ({ orderId: d.id, ...(d.data() as Omit<OrderDoc, "orderId">), docId: d.id }));
 }
 
 export const ordersQuery = (filters: OrderFilters = {}) => ({
@@ -164,7 +164,7 @@ export const ordersQuery = (filters: OrderFilters = {}) => ({
 export async function fetchOrder(id: string): Promise<OrderDoc | null> {
   const snap = await getDoc(cols.order(id));
   if (!snap.exists()) return null;
-  return { orderId: snap.id, ...(snap.data() as Omit<OrderDoc, "orderId">) };
+  return { orderId: snap.id, ...(snap.data() as Omit<OrderDoc, "orderId">), docId: snap.id };
 }
 
 export const orderQuery = (id: string) => ({

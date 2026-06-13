@@ -46,7 +46,8 @@ function PreparationBoard() {
   const inPrepCount = inPrepOrders?.length ?? 0;
   const readyCount = readyOrders?.length ?? 0;
 
-  const advance = async (orderId: string, to: OrderStatus) => {
+  const advance = async (docId: string, to: OrderStatus) => {
+    const orderId = docId;
     if (!profile) return;
     setBusy(orderId);
     try {
@@ -174,7 +175,7 @@ function PreparationBoard() {
               const isReady = o.status.currentStatus === "ready";
               return (
                 <Card
-                  key={o.orderId}
+                  key={o.docId ?? o.orderId}
                   className={`overflow-hidden border-l-4 ${
                     isReady
                       ? "border-l-green-500 dark:border-l-green-600"
@@ -214,7 +215,7 @@ function PreparationBoard() {
 
                     <div className="flex gap-2 pt-1">
                       <Button asChild variant="outline" size="sm" className="flex-1">
-                        <Link to="/orders/$orderId" params={{ orderId: o.orderId }}>
+                        <Link to="/orders/$orderId" params={{ orderId: o.docId ?? o.orderId }}>
                           <ExternalLink className="h-3.5 w-3.5 me-1" />
                           {t("common.details")}
                         </Link>
@@ -223,8 +224,8 @@ function PreparationBoard() {
                         <Button
                           size="sm"
                           className={`flex-1 ${isReady ? "bg-green-600 hover:bg-green-700" : ""}`}
-                          disabled={busy === o.orderId}
-                          onClick={() => advance(o.orderId, nx.to)}
+                          disabled={busy === (o.docId ?? o.orderId)}
+                          onClick={() => advance(o.docId ?? o.orderId, nx.to)}
                         >
                           <ChevronRight className="h-4 w-4 me-1 rtl:rotate-180" />
                           {t(nx.key)}

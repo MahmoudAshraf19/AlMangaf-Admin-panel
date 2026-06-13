@@ -109,9 +109,9 @@ function OrdersList() {
           <div className="divide-y divide-border">
             {filtered.map((o) => (
               <Link
-                key={o.orderId}
+                key={o.docId ?? o.orderId}
                 to="/orders/$orderId"
-                params={{ orderId: o.orderId }}
+                params={{ orderId: o.docId ?? o.orderId }}
                 className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-muted/50"
               >
                 <div className="min-w-0">

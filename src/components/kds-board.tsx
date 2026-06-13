@@ -123,7 +123,7 @@ export function KdsBoard({ department }: { department: "kitchen" | "preparation"
                   </div>
                   <div className="flex gap-2 pt-1">
                     <Button asChild variant="outline" size="sm" className="flex-1">
-                      <Link to="/orders/$orderId" params={{ orderId: o.orderId }}>
+                      <Link to="/orders/$orderId" params={{ orderId: o.docId ?? o.orderId }}>
                         <ExternalLink className="h-3.5 w-3.5 me-1" />
                         {t("common.details")}
                       </Link>
@@ -132,8 +132,8 @@ export function KdsBoard({ department }: { department: "kitchen" | "preparation"
                       <Button
                         size="sm"
                         className="flex-1"
-                        disabled={busy === o.orderId}
-                        onClick={() => advance(o.orderId, nx.to)}
+                        disabled={busy === (o.docId ?? o.orderId)}
+                        onClick={() => advance(o.docId ?? o.orderId, nx.to)}
                       >
                         <ChevronRight className="h-4 w-4 me-1 rtl:rotate-180" />
                         {t(nx.key)}

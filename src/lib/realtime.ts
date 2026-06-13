@@ -115,7 +115,7 @@ export function useRealtimeOrders(filters: RealtimeOrderFilters = {}) {
       cs.push(limit(filters.pageSize ?? 100));
       return query(cols.orders(), ...cs);
     },
-    (id, data) => ({ orderId: id, ...(data as Omit<OrderDoc, "orderId">) }),
+    (id, data) => ({ orderId: id, ...(data as Omit<OrderDoc, "orderId">), docId: id }),
   );
 }
 
@@ -125,10 +125,11 @@ export function useRealtimeOrder(id: string) {
 
   const result = useQuery<OrderDoc | null>({
     queryKey: key,
-    queryFn: () => {
-      const cached = qc.getQueryData<OrderDoc | null>(key);
-      if (cached !== undefined) return cached;
-      return new Promise(() => {});
+    queryFn: async () => {
+      const { getDoc } = await import("firebase/firestore");
+      const snap = await getDoc(doc(getFirebaseDb(), "orders", id));
+      if (!snap.exists()) return null;
+      return { orderId: snap.id, ...(snap.data() as Omit<OrderDoc, "orderId">), docId: snap.id } as OrderDoc;
     },
     staleTime: Infinity,
     placeholderData: (prev) => prev,
@@ -141,7 +142,9 @@ export function useRealtimeOrder(id: string) {
       (snap) => {
         qc.setQueryData(
           key,
-          snap.exists() ? ({ orderId: snap.id, ...(snap.data() as Omit<OrderDoc, "orderId">) } as OrderDoc) : null,
+          snap.exists()
+            ? ({ orderId: snap.id, ...(snap.data() as Omit<OrderDoc, "orderId">), docId: snap.id } as OrderDoc)
+            : null,
         );
       },
       (err) => console.error("[firestore]", key, err),

@@ -185,6 +185,7 @@ export interface OrderItem {
 
 export interface OrderDoc {
   orderId: string;
+  docId?: string;
   serialNumber: number;
   customer: { name: string; phone: string; notes?: string };
   timing: {
