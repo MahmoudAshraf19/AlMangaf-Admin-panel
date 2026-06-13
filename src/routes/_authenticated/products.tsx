@@ -31,6 +31,7 @@ import { upsertProduct, deleteProduct } from "@/lib/mutations";
 import { compressAndUploadImage } from "@/lib/upload";
 import { formatCurrency } from "@/lib/format";
 import type { Product } from "@/lib/types";
+// Product type kept for editing state typing
 
 export const Route = createFileRoute("/_authenticated/products")({
   component: ProductsPage,
@@ -54,8 +55,6 @@ function ProductsPage() {
       await upsertProduct({
         ...editing,
         price: Number(editing.price) || 0,
-        salePrice: editing.salePrice ? Number(editing.salePrice) : undefined,
-        costPrice: editing.costPrice ? Number(editing.costPrice) : undefined,
         departmentId: editing.departmentId ?? "kitchen",
         type: editing.type ?? "Food",
       });
@@ -124,26 +123,8 @@ function ProductsPage() {
                   </SelectContent>
                 </Select>
               </Field>
-              <Field label={t("common.department")}>
-                <Select value={editing?.departmentId ?? "kitchen"} onValueChange={(v) => setEditing({ ...editing, departmentId: v as Product["departmentId"] })}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="kitchen">Kitchen</SelectItem>
-                    <SelectItem value="preparation">Preparation</SelectItem>
-                  </SelectContent>
-                </Select>
-              </Field>
               <Field label={t("products.price")}>
                 <Input type="number" value={editing?.price ?? 0} onChange={(e) => setEditing({ ...editing, price: Number(e.target.value) })} />
-              </Field>
-              <Field label={t("products.salePrice")}>
-                <Input type="number" value={editing?.salePrice ?? ""} onChange={(e) => setEditing({ ...editing, salePrice: Number(e.target.value) })} />
-              </Field>
-              <Field label={t("products.costPrice")}>
-                <Input type="number" value={editing?.costPrice ?? ""} onChange={(e) => setEditing({ ...editing, costPrice: Number(e.target.value) })} />
-              </Field>
-              <Field label={t("products.prepTime")}>
-                <Input type="number" value={editing?.preparationTimeMinutes ?? ""} onChange={(e) => setEditing({ ...editing, preparationTimeMinutes: Number(e.target.value) })} />
               </Field>
               <div className="sm:col-span-2 space-y-1">
                 <Label>{t("products.image")}</Label>
