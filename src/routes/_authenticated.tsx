@@ -22,7 +22,7 @@ function AuthenticatedLayout() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-muted-foreground">
+      <div className="min-h-screen flex items-center justify-center text-muted-foreground" suppressHydrationWarning>
         {t("common.loading")}
       </div>
     );
