@@ -1,0 +1,424 @@
+{
+  "appConfig": {
+    "branding": {
+      "appName": "Al Munjaf",
+      "appNameAr": "المنجف",
+      "logoUrl": "",
+
+    },
+    "general": {
+      "language": "en",
+      "currency": "EGP",
+      "timezone": "Africa/Cairo",
+      "dateFormat": "dd-MM-yyyy",
+      "timeFormat": "hh:mm a",
+      "enableNotifications": true,
+      "enableWhatsAppSharing": true,
+      "enablePdfInvoices": true,
+      "enablePrinting": true
+    },
+    "orderFlow": {
+      "showOrderBeforeDeliveryHours": 12,
+      "defaultOrderStatus": "pending",
+      "autoMoveToPreparation": false,
+      "autoArchiveDeliveredOrders": true,
+      "archiveAfterHours": 24
+    }
+  },
+
+  "departments": {
+    "kitchen": {
+      "departmentId": "kitchen",
+      "name": "Kitchen",
+      "isActive": true,
+      "accessCode": "1234",
+      "allowedStatuses": [
+        "pending",
+        "in_kitchen",
+        "sent_to_preparation"
+      ],
+      "nextStatus": "sent_to_preparation",
+      "image": "https://firebasestorage.googleapis.com/v0/b/naslookapp-ecf15.firebasestorage.app/o/Kitchen.png?alt=media&token=005452f5-9f61-4a84-9597-e5310d3e8dfb"
+    },
+    "preparation": {
+      "departmentId": "preparation",
+      "name": "Preparation",
+      "displayName": "قسم التجهيز",
+      "isActive": true,
+      "accessCode": "5678",
+      "allowedStatuses": [
+        "sent_to_preparation",
+        "in_preparation",
+        "ready"
+      ],
+      "nextStatus": "ready",
+      "image": "https://firebasestorage.googleapis.com/v0/b/naslookapp-ecf15.firebasestorage.app/o/preparation.png?alt=media&token=f22cad11-75ce-44b3-a802-090fdad9ba81"
+    }
+  },
+
+  "roles": {
+    "admin": {
+      "roleId": "admin",
+      "name": "Admin",
+      "permissions": [
+        "manage_products",
+        "manage_categories",
+        "manage_orders",
+        "manage_departments",
+        "manage_users",
+        "manage_settings",
+        "view_reports",
+        "send_notifications",
+        "print_invoices",
+        "share_invoices"
+      ]
+    },
+    "kitchenStaff": {
+      "roleId": "kitchenStaff",
+      "name": "Kitchen Staff",
+      "permissions": [
+        "view_kitchen_orders",
+        "open_order",
+        "move_to_preparation"
+      ]
+    },
+    "preparationStaff": {
+      "roleId": "preparationStaff",
+      "name": "Preparation Staff",
+      "permissions": [
+        "view_preparation_orders",
+        "open_order",
+        "mark_ready"
+      ]
+    }
+  },
+
+  "users": {
+    "uid_001": {
+      "userId": "uid_001",
+      "fullName": "Admin User",
+      "email": "admin@almunjaf.com",
+      "phone": "01000000000",
+      "roleId": "admin",
+      "departmentId": null,
+      "isActive": true,
+      "photoUrl": "",
+      "lastLoginAt": "timestamp",
+      "createdAt": "timestamp",
+      "updatedAt": "timestamp"
+    },
+    "uid_002": {
+      "userId": "uid_002",
+      "fullName": "Kitchen Worker",
+      "email": "",
+      "phone": "",
+      "roleId": "kitchenStaff",
+      "departmentId": "kitchen",
+      "isActive": true,
+      "photoUrl": "",
+      "lastLoginAt": "timestamp",
+      "createdAt": "timestamp",
+      "updatedAt": "timestamp"
+    },
+    "uid_003": {
+      "userId": "uid_003",
+      "fullName": "Preparation Worker",
+      "email": "",
+      "phone": "",
+      "roleId": "preparationStaff",
+      "departmentId": "preparation",
+      "isActive": true,
+      "photoUrl": "",
+      "lastLoginAt": "timestamp",
+      "createdAt": "timestamp",
+      "updatedAt": "timestamp"
+    }
+  },
+
+  "categories": {
+    "cat_001": {
+      "categoryId": "cat_001",
+      "name": "Sandwiches",
+      "nameAr": "سندوتشات",
+      "icon": "sandwich",
+      "color": "#D99A9B",
+      "isActive": true,
+      "createdAt": "timestamp",
+      "updatedAt": "timestamp"
+    },
+    "cat_002": {
+      "categoryId": "cat_002",
+      "name": "Meals",
+      "nameAr": "وجبات",
+      "icon": "bowl",
+      "color": "#4E3128",
+      "isActive": true,
+      "createdAt": "timestamp",
+      "updatedAt": "timestamp"
+    },
+    "cat_003": {
+      "categoryId": "cat_003",
+      "name": "Sides",
+      "nameAr": "إضافات",
+      "icon": "fries",
+      "color": "#664544",
+      "isActive": true,
+      "createdAt": "timestamp",
+      "updatedAt": "timestamp"
+    }
+  },
+
+  "products": {
+    "prod_001": {
+      "productId": "prod_001",
+      "name": "Chicken Shawarma",
+      "nameAr": "شاورما فراخ",
+      "categoryId": "cat_001",
+      "departmentId": "kitchen",
+      "type": "Food",
+      "description": "Chicken shawarma sandwich",
+      "descriptionAr": "سندوتش شاورما فراخ",
+      "price": 80,
+      "salePrice": 75,
+      "costPrice": 45,
+      "sku": "SW-001",
+      "barcode": "",
+      "imageUrl": "",
+      "isActive": true,
+      "isAvailable": true,
+      "preparationTimeMinutes": 15,
+      "taxRate": 0,
+      "notes": "",
+      "createdAt": "timestamp",
+      "updatedAt": "timestamp"
+    },
+    "prod_002": {
+      "productId": "prod_002",
+      "name": "Beef Burger",
+      "nameAr": "برجر لحم",
+      "categoryId": "cat_001",
+      "departmentId": "kitchen",
+      "type": "Food",
+      "description": "Beef burger meal",
+      "descriptionAr": "وجبة برجر لحم",
+      "price": 120,
+      "salePrice": 110,
+      "costPrice": 70,
+      "sku": "BG-002",
+      "barcode": "",
+      "imageUrl": "",
+      "isActive": true,
+      "isAvailable": true,
+      "preparationTimeMinutes": 20,
+      "taxRate": 0,
+      "notes": "",
+      "createdAt": "timestamp",
+      "updatedAt": "timestamp"
+    }
+  },
+
+  "orders": {
+    "order_001": {
+      "orderId": "ORD-000001",
+      "serialNumber": 1,
+      "customer": {
+        "name": "Ahmed Mohamed",
+        "phone": "01000000000",
+        "notes": ""
+      },
+      "timing": {
+        "orderTime": "timestamp",
+        "deliveryTime": "timestamp",
+        "showInKitchenAt": "timestamp",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp"
+      },
+      "status": {
+        "currentStatus": "pending",
+        "currentDepartment": "kitchen",
+        "previousDepartment": "",
+        "isArchived": false,
+        "archivedAt": null
+      },
+      "payment": {
+        "subTotal": 250,
+        "discount": 0,
+        "tax": 0,
+        "totalAmount": 250,
+        "paidAmount": 100,
+        "remainingAmount": 150,
+        "paymentStatus": "partial",
+        "paymentMethod": "cash",
+        "paymentNotes": ""
+      },
+      "delivery": {
+        "deliveryType": "in_store",
+        "deliveryStatus": "waiting",
+        "driverName": "",
+        "driverPhone": ""
+      },
+      "source": {
+        "createdBy": "uid_001",
+        "createdByRole": "admin",
+        "createdByDepartment": null
+      },
+      "flags": {
+        "isUrgent": false,
+        "isPrinted": false,
+        "isWhatsAppShared": false,
+        "hasInvoice": true
+      },
+      "items": [
+        {
+          "itemId": "item_001",
+          "productId": "prod_001",
+          "productName": "Chicken Shawarma",
+          "productNameAr": "شاورما فراخ",
+          "categoryId": "cat_001",
+          "type": "Food",
+          "quantity": 2,
+          "unitPrice": 80,
+          "totalPrice": 160,
+          "notes": "No garlic",
+          "imageUrl": ""
+        },
+        {
+          "itemId": "item_002",
+          "productId": "prod_003",
+          "productName": "French Fries",
+          "productNameAr": "بطاطس",
+          "categoryId": "cat_003",
+          "type": "Food",
+          "quantity": 3,
+          "unitPrice": 30,
+          "totalPrice": 90,
+          "notes": "",
+          "imageUrl": ""
+        }
+      ],
+      "invoice": {
+        "invoiceNumber": "INV-000001",
+        "invoicePdfUrl": "",
+        "printedAt": null,
+        "sharedToWhatsAppAt": null
+      },
+      "visibility": {
+        "kitchenVisible": true,
+        "preparationVisible": false,
+        "archivedVisible": false
+      }
+    }
+  },
+
+  "orderEvents": {
+    "event_001": {
+      "eventId": "event_001",
+      "orderId": "order_001",
+      "fromStatus": "pending",
+      "toStatus": "in_kitchen",
+      "departmentId": "kitchen",
+      "changedBy": "uid_001",
+      "changedByName": "Admin User",
+      "changedAt": "timestamp",
+      "note": "Order created and sent to kitchen"
+    },
+    "event_002": {
+      "eventId": "event_002",
+      "orderId": "order_001",
+      "fromStatus": "in_kitchen",
+      "toStatus": "sent_to_preparation",
+      "departmentId": "kitchen",
+      "changedBy": "uid_002",
+      "changedByName": "Kitchen Worker",
+      "changedAt": "timestamp",
+      "note": "Moved to preparation"
+    },
+    "event_003": {
+      "eventId": "event_003",
+      "orderId": "order_001",
+      "fromStatus": "sent_to_preparation",
+      "toStatus": "ready",
+      "departmentId": "preparation",
+      "changedBy": "uid_003",
+      "changedByName": "Preparation Worker",
+      "changedAt": "timestamp",
+      "note": "Ready for delivery"
+    },
+    "event_004": {
+      "eventId": "event_004",
+      "orderId": "order_001",
+      "fromStatus": "ready",
+      "toStatus": "delivered",
+      "departmentId": "preparation",
+      "changedBy": "uid_003",
+      "changedByName": "Preparation Worker",
+      "changedAt": "timestamp",
+      "note": "Delivered to customer"
+    }
+  },
+
+  "notifications": {
+    "notif_001": {
+      "notificationId": "notif_001",
+      "title": "New order received",
+      "body": "Order ORD-000001 is available in Kitchen.",
+      "type": "order_created",
+      "orderId": "order_001",
+      "targetDepartmentId": "kitchen",
+      "targetUserId": "",
+      "isRead": false,
+      "createdAt": "timestamp"
+    },
+    "notif_002": {
+      "notificationId": "notif_002",
+      "title": "Order moved to preparation",
+      "body": "Order ORD-000001 has been moved to Preparation.",
+      "type": "order_updated",
+      "orderId": "order_001",
+      "targetDepartmentId": "preparation",
+      "targetUserId": "",
+      "isRead": false,
+      "createdAt": "timestamp"
+    }
+  },
+
+  "archives": {
+    "archive_001": {
+      "archiveId": "archive_001",
+      "orderId": "order_001",
+      "orderSerialNumber": 1,
+      "customerName": "Ahmed Mohamed",
+      "customerPhone": "01000000000",
+      "finalStatus": "delivered",
+      "departmentId": "preparation",
+      "archivedAt": "timestamp",
+      "totalAmount": 250
+    }
+  },
+
+  "appSessions": {
+    "session_001": {
+      "sessionId": "session_001",
+      "userId": "uid_002",
+      "departmentId": "kitchen",
+      "roleId": "kitchenStaff",
+      "deviceId": "device_token_here",
+      "startedAt": "timestamp",
+      "lastSeenAt": "timestamp",
+      "isActive": true
+    }
+  },
+
+  "auditLogs": {
+    "log_001": {
+      "logId": "log_001",
+      "action": "change_order_status",
+      "entityType": "order",
+      "entityId": "order_001",
+      "performedBy": "uid_002",
+      "performedByName": "Kitchen Worker",
+      "performedAt": "timestamp",
+      "details": "Changed status from in_kitchen to sent_to_preparation"
+    }
+  }
+}

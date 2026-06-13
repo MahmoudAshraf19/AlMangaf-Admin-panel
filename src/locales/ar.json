@@ -35,6 +35,7 @@
     "cancel": "إلغاء",
     "delete": "حذف",
     "edit": "تعديل",
+    "details": "التفاصيل",
     "create": "إنشاء",
     "search": "بحث",
     "loading": "جارٍ التحميل…",
@@ -66,7 +67,8 @@
     "confirm": "تأكيد",
     "saving": "جارٍ الحفظ…",
     "saved": "تم الحفظ",
-    "error": "حدث خطأ"
+    "error": "حدث خطأ",
+    "orderNotFound": "الطلب غير موجود"
   },
   "orders": {
     "title": "الطلبات",
@@ -88,6 +90,9 @@
     "paymentStatus": "حالة الدفع",
     "noItems": "أضف صنفًا واحدًا على الأقل",
     "filters": "الفلاتر",
+    "deliveryType": "نوع التوصيل",
+    "invoiceNumber": "الفاتورة",
+    "timeline": "المسار الزمني",
     "status": {
       "pending": "قيد الانتظار",
       "in_kitchen": "في المطبخ",
@@ -107,6 +112,11 @@
       "card": "بطاقة",
       "transfer": "تحويل بنكي"
     },
+    "delivery": {
+      "in_store": "داخل المحل",
+      "delivery": "توصيل",
+      "takeaway": "تيك أواي"
+    },
     "actions": {
       "moveToPreparation": "تحويل إلى التجهيز",
       "markReady": "تحديد كجاهز",
@@ -122,7 +132,13 @@
   },
   "preparation": {
     "title": "التجهيز",
-    "empty": "لا توجد طلبات قيد الانتظار"
+    "empty": "لا توجد طلبات قيد الانتظار",
+    "inPrep": "In Prep",
+    "inPrepAr": "قيد التجهيز",
+    "ready": "Ready",
+    "readyAr": "جاهز",
+    "inPrepEmpty": "لا توجد طلبات قيد التجهيز",
+    "readyEmpty": "لا توجد طلبات جاهزة"
   },
   "dashboard": {
     "title": "الرئيسية",

@@ -120,11 +120,37 @@ export function useRealtimeOrders(filters: RealtimeOrderFilters = {}) {
 }
 
 export function useRealtimeOrder(id: string) {
-  return useFirestoreDoc<OrderDoc>(
-    ["order", id],
-    doc(getFirebaseDb(), "orders", id),
-    (docId, data) => ({ orderId: docId, ...(data as Omit<OrderDoc, "orderId">) }),
-  );
+  const qc = useQueryClient();
+  const key: QueryKey = ["order", id];
+
+  const result = useQuery<OrderDoc | null>({
+    queryKey: key,
+    queryFn: () => {
+      const cached = qc.getQueryData<OrderDoc | null>(key);
+      if (cached !== undefined) return cached;
+      return new Promise(() => {});
+    },
+    staleTime: Infinity,
+    placeholderData: (prev) => prev,
+  });
+
+  useEffect(() => {
+    const ref = doc(getFirebaseDb(), "orders", id);
+    const unsub = onSnapshot(
+      ref,
+      (snap) => {
+        qc.setQueryData(
+          key,
+          snap.exists() ? ({ orderId: snap.id, ...(snap.data() as Omit<OrderDoc, "orderId">) } as OrderDoc) : null,
+        );
+      },
+      (err) => console.error("[firestore]", key, err),
+    );
+    return () => unsub();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
+
+  return result;
 }
 
 /* ─── Catalog ────────────────────────────────────────────── */

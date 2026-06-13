@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -124,7 +124,8 @@ export function KdsBoard({ department }: { department: "kitchen" | "preparation"
                   <div className="flex gap-2 pt-1">
                     <Button asChild variant="outline" size="sm" className="flex-1">
                       <Link to="/orders/$orderId" params={{ orderId: o.orderId }}>
-                        {t("common.edit")}
+                        <ExternalLink className="h-3.5 w-3.5 me-1" />
+                        {t("common.details")}
                       </Link>
                     </Button>
                     {nx && (
