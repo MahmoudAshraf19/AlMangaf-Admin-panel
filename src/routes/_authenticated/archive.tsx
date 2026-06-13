@@ -2,12 +2,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useState, useMemo } from "react";
-import { Search, X, SlidersHorizontal } from "lucide-react";
+import { Search, X, SlidersHorizontal, CalendarIcon } from "lucide-react";
+import type { DateRange } from "react-day-picker";
+import { format } from "date-fns";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
   Select,
   SelectContent,
@@ -17,7 +20,7 @@ import {
 } from "@/components/ui/select";
 import { ordersQuery, appConfigQuery } from "@/lib/queries";
 import { formatCurrency, formatDateTime } from "@/lib/format";
-import type { OrderStatus, PaymentStatus } from "@/lib/types";
+import type { OrderStatus } from "@/lib/types";
 
 export const Route = createFileRoute("/_authenticated/archive")({
   component: ArchivePage,
@@ -59,17 +62,12 @@ function ArchivePage() {
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | OrderStatus>("all");
-  const [paymentFilter, setPaymentFilter] = useState<"all" | PaymentStatus>("all");
-  const [dateFilter, setDateFilter] = useState<"all" | "today" | "yesterday" | "week">("all");
+  const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
+  const [calOpen, setCalOpen] = useState(false);
 
   const filtered = useMemo(() => {
     const list = orders ?? [];
     const q = search.trim().toLowerCase();
-
-    const now = new Date();
-    const todayStart = startOfDay(now);
-    const yesterdayStart = new Date(todayStart.getTime() - 86400000);
-    const weekStart = new Date(todayStart.getTime() - 6 * 86400000);
 
     return list.filter((o) => {
       if (q) {
@@ -86,36 +84,41 @@ function ArchivePage() {
 
       if (statusFilter !== "all" && o.status?.currentStatus !== statusFilter) return false;
 
-      if (paymentFilter !== "all" && o.payment?.paymentStatus !== paymentFilter) return false;
-
-      if (dateFilter !== "all") {
+      if (dateRange?.from) {
         const ts = (o.timing?.createdAt as { toDate?: () => Date } | undefined)?.toDate?.();
         if (!ts) return false;
-        const t = ts.getTime();
-        if (dateFilter === "today" && t < todayStart.getTime()) return false;
-        if (dateFilter === "yesterday" && (t < yesterdayStart.getTime() || t >= todayStart.getTime()))
-          return false;
-        if (dateFilter === "week" && t < weekStart.getTime()) return false;
+        const from = startOfDay(dateRange.from).getTime();
+        if (ts.getTime() < from) return false;
+        if (dateRange.to) {
+          const to = startOfDay(dateRange.to).getTime() + 86399999;
+          if (ts.getTime() > to) return false;
+        }
       }
 
       return true;
     });
-  }, [orders, search, statusFilter, paymentFilter, dateFilter]);
+  }, [orders, search, statusFilter, dateRange]);
 
   const totalAmount = useMemo(
     () => filtered.reduce((s, o) => s + (o.payment?.totalAmount ?? 0), 0),
     [filtered],
   );
 
-  const hasFilters =
-    search !== "" || statusFilter !== "all" || paymentFilter !== "all" || dateFilter !== "all";
+  const hasFilters = search !== "" || statusFilter !== "all" || !!dateRange?.from;
 
   const clearFilters = () => {
     setSearch("");
     setStatusFilter("all");
-    setPaymentFilter("all");
-    setDateFilter("all");
+    setDateRange(undefined);
   };
+
+  const dateLabel = dateRange?.from
+    ? dateRange.to
+      ? `${format(dateRange.from, "dd/MM/yyyy")} — ${format(dateRange.to, "dd/MM/yyyy")}`
+      : format(dateRange.from, "dd/MM/yyyy")
+    : isRtl
+      ? "اختر التاريخ"
+      : "Pick date";
 
   return (
     <div className="max-w-6xl mx-auto space-y-4">
@@ -126,8 +129,7 @@ function ArchivePage() {
             t("common.loading")
           ) : (
             <span>
-              {filtered.length}{" "}
-              {isRtl ? "طلب" : "orders"} ·{" "}
+              {filtered.length} {isRtl ? "طلب" : "orders"} ·{" "}
               {formatCurrency(totalAmount, currency, i18n.language)}
             </span>
           )}
@@ -149,7 +151,7 @@ function ArchivePage() {
           </CardTitle>
         </CardHeader>
         <CardContent className="pt-0">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid sm:grid-cols-3 gap-3">
             {/* Search */}
             <div className="relative">
               <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
@@ -176,31 +178,36 @@ function ArchivePage() {
               </SelectContent>
             </Select>
 
-            {/* Payment */}
-            <Select value={paymentFilter} onValueChange={(v) => setPaymentFilter(v as typeof paymentFilter)}>
-              <SelectTrigger>
-                <SelectValue placeholder={t("orders.paymentStatus")} />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">{t("common.all")}</SelectItem>
-                <SelectItem value="paid">{t("orders.payment.paid")}</SelectItem>
-                <SelectItem value="partial">{t("orders.payment.partial")}</SelectItem>
-                <SelectItem value="unpaid">{t("orders.payment.unpaid")}</SelectItem>
-              </SelectContent>
-            </Select>
-
-            {/* Date */}
-            <Select value={dateFilter} onValueChange={(v) => setDateFilter(v as typeof dateFilter)}>
-              <SelectTrigger>
-                <SelectValue placeholder={isRtl ? "التاريخ" : "Date"} />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">{t("common.all")}</SelectItem>
-                <SelectItem value="today">{t("common.today")}</SelectItem>
-                <SelectItem value="yesterday">{t("common.yesterday")}</SelectItem>
-                <SelectItem value="week">{t("common.thisWeek")}</SelectItem>
-              </SelectContent>
-            </Select>
+            {/* Calendar date range */}
+            <Popover open={calOpen} onOpenChange={setCalOpen}>
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  className={`justify-start text-start font-normal w-full ${!dateRange?.from ? "text-muted-foreground" : ""}`}
+                >
+                  <CalendarIcon className="h-4 w-4 me-2 shrink-0" />
+                  <span className="truncate">{dateLabel}</span>
+                  {dateRange?.from && (
+                    <X
+                      className="h-3.5 w-3.5 ms-auto shrink-0 opacity-60 hover:opacity-100"
+                      onClick={(e) => { e.stopPropagation(); setDateRange(undefined); }}
+                    />
+                  )}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="range"
+                  selected={dateRange}
+                  onSelect={(range) => {
+                    setDateRange(range);
+                    if (range?.from && range?.to) setCalOpen(false);
+                  }}
+                  numberOfMonths={2}
+                  initialFocus
+                />
+              </PopoverContent>
+            </Popover>
           </div>
         </CardContent>
       </Card>
@@ -218,10 +225,9 @@ function ArchivePage() {
           ) : (
             <div className="divide-y divide-border">
               {/* Header row */}
-              <div className="hidden sm:grid grid-cols-[1fr_auto_auto_auto_auto] gap-3 px-4 py-2 text-xs font-medium text-muted-foreground uppercase tracking-wide">
+              <div className="hidden sm:grid grid-cols-[1fr_auto_auto_auto] gap-3 px-4 py-2 text-xs font-medium text-muted-foreground uppercase tracking-wide">
                 <span>{isRtl ? "الطلب / العميل" : "Order / Customer"}</span>
-                <span className="w-32 text-center">{t("common.status")}</span>
-                <span className="w-28 text-center">{t("orders.paymentStatus")}</span>
+                <span className="w-36 text-center">{t("common.status")}</span>
                 <span className="w-24 text-end">{t("common.total")}</span>
                 <span className="w-36 text-end">{isRtl ? "التاريخ" : "Date"}</span>
               </div>
@@ -233,7 +239,7 @@ function ArchivePage() {
                     key={o.docId ?? o.orderId}
                     to="/orders/$orderId"
                     params={{ orderId: o.docId ?? o.orderId }}
-                    className="grid sm:grid-cols-[1fr_auto_auto_auto_auto] gap-3 items-center px-4 py-3 hover:bg-muted/50 transition-colors"
+                    className="grid sm:grid-cols-[1fr_auto_auto_auto] gap-3 items-center px-4 py-3 hover:bg-muted/50 transition-colors"
                   >
                     <div className="min-w-0">
                       <div className="font-medium truncate">
@@ -248,27 +254,12 @@ function ArchivePage() {
                       </div>
                     </div>
 
-                    <div className="w-32 sm:text-center">
+                    <div className="w-36 sm:text-center">
                       <span
                         className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${STATUS_COLORS[status] ?? ""}`}
                       >
                         {t(`orders.status.${status}`)}
                       </span>
-                    </div>
-
-                    <div className="w-28 sm:text-center">
-                      <Badge
-                        variant={
-                          o.payment?.paymentStatus === "paid"
-                            ? "default"
-                            : o.payment?.paymentStatus === "partial"
-                              ? "secondary"
-                              : "destructive"
-                        }
-                        className={`text-xs ${o.payment?.paymentStatus === "paid" ? "bg-emerald-600 hover:bg-emerald-600" : ""}`}
-                      >
-                        {t(`orders.payment.${o.payment?.paymentStatus ?? "unpaid"}`)}
-                      </Badge>
                     </div>
 
                     <div className="w-24 text-end font-semibold tabular-nums text-sm">

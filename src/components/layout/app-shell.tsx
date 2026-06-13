@@ -10,10 +10,8 @@ import {
   Package,
   Tags,
   Building2,
-  UserCog,
   BarChart3,
   Settings as SettingsIcon,
-  ScrollText,
   Globe,
   LogOut,
   Menu,
@@ -56,10 +54,8 @@ function useNavItems(): NavItem[] {
     { to: "/products", label: t("nav.products"), icon: Package, roles: ["admin"] },
     { to: "/categories", label: t("nav.categories"), icon: Tags, roles: ["admin"] },
     { to: "/departments", label: t("nav.departments"), icon: Building2, roles: ["admin"] },
-    { to: "/staff", label: t("nav.staff"), icon: UserCog, roles: ["admin"] },
     { to: "/reports", label: t("nav.reports"), icon: BarChart3, roles: ["admin"] },
     { to: "/settings", label: t("nav.settings"), icon: SettingsIcon, roles: ["admin"] },
-    { to: "/audit-logs", label: t("nav.auditLogs"), icon: ScrollText, roles: ["admin"] },
   ];
 }
 
