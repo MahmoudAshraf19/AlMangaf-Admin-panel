@@ -65,9 +65,9 @@ export async function buildInvoicePdf(order: OrderDoc, cfg: AppConfig): Promise<
     if (y < 140) break;
     const name = it.productName.length > 32 ? it.productName.slice(0, 32) + "…" : it.productName;
     page.drawText(name, { x: 24, y, size: 10, font: helv, color: text });
-    page.drawText(String(it.quantity), { x: width - 178, y, size: 10, font: helv, color: text });
-    page.drawText(it.unitPrice.toFixed(2), { x: width - 130, y, size: 10, font: helv, color: text });
-    page.drawText(it.totalPrice.toFixed(2), { x: width - 70, y, size: 10, font: helv, color: text });
+    page.drawText(String(it.quantity ?? 1), { x: width - 178, y, size: 10, font: helv, color: text });
+    page.drawText((it.unitPrice ?? 0).toFixed(2), { x: width - 130, y, size: 10, font: helv, color: text });
+    page.drawText((it.totalPrice ?? 0).toFixed(2), { x: width - 70, y, size: 10, font: helv, color: text });
     y -= 14;
   }
 
@@ -76,13 +76,14 @@ export async function buildInvoicePdf(order: OrderDoc, cfg: AppConfig): Promise<
   y -= 16;
 
   const curr = cfg.general.currency || "SAR";
+  const p = order.payment ?? {};
   const rows: Array<[string, string, boolean?]> = [
-    ["Subtotal", `${order.payment.subTotal.toFixed(2)} ${curr}`],
-    ["Discount", `${order.payment.discount.toFixed(2)} ${curr}`],
-    ["Tax", `${order.payment.tax.toFixed(2)} ${curr}`],
-    ["Total", `${order.payment.totalAmount.toFixed(2)} ${curr}`, true],
-    ["Paid", `${order.payment.paidAmount.toFixed(2)} ${curr}`],
-    ["Remaining", `${order.payment.remainingAmount.toFixed(2)} ${curr}`],
+    ["Subtotal", `${(p.subTotal ?? 0).toFixed(2)} ${curr}`],
+    ["Discount", `${(p.discount ?? 0).toFixed(2)} ${curr}`],
+    ["Tax", `${(p.tax ?? 0).toFixed(2)} ${curr}`],
+    ["Total", `${(p.totalAmount ?? 0).toFixed(2)} ${curr}`, true],
+    ["Paid", `${(p.paidAmount ?? 0).toFixed(2)} ${curr}`],
+    ["Remaining", `${(p.remainingAmount ?? 0).toFixed(2)} ${curr}`],
   ];
   for (const [label, value, isBold] of rows) {
     page.drawText(label, { x: width - 200, y, size: 10, font: isBold ? bold : helv, color: isBold ? text : muted });
